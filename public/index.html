@@ -1,0 +1,149 @@
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>SpinLive • Giveaway wheel</title>
+<style>
+*{box-sizing:border-box} [hidden],.show main aside{display:none!important}
+:root{--ink:#191931;--paper:#fffaf0;--red:#fa503c;--gold:#ffd452;--line:2px solid var(--ink)}
+body{margin:0;color:var(--ink);font:16px Arial,sans-serif;background:radial-gradient(#ddd7c9 1px,transparent 1px) 0 0/17px 17px,#f7f2e7}
+header,.row,.meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{background:var(--paper);border-bottom:var(--line);padding:14px 5%}
+b,h1,h2,h3,#spin{font-family:'Arial Black',Arial,sans-serif;font-weight:1000;letter-spacing:-.055em;margin:0}
+b{font-size:29px;font-style:italic;display:flex;align-items:center}em{color:#e03a29}
+.logo{width:35px;height:35px;border-radius:50%;border:var(--line);background:repeating-conic-gradient(var(--red) 0 30deg,var(--gold) 30deg 60deg);margin-right:9px;display:grid;place-items:center;transform:rotate(12deg)}
+.logo:after{content:'';background:var(--paper);width:10px;height:10px;border-radius:50%;border:var(--line)}
+button,input,dialog,aside{color:inherit;background:var(--paper);border:var(--line);border-radius:13px}
+button{padding:12px 16px;cursor:pointer;box-shadow:3px 3px var(--ink);font:bold 15px Arial;transition:.15s}
+button:enabled:hover{transform:translate(-1px,-2px);box-shadow:4px 5px var(--ink)}
+button:active{translate:2px 2px}button:disabled{cursor:default;opacity:.58}
+main{max-width:1230px;margin:auto;display:flex;align-items:center;justify-content:center;gap:6vw;padding:30px}
+section{text-align:center;position:relative}
+h1{font-size:clamp(35px,4vw,64px);line-height:1.06}
+small,.meta,summary{font:bold 13px monospace;letter-spacing:1px;text-transform:uppercase}
+.meta{justify-content:center;gap:15px;margin:12px auto 0}
+#badge{background:#b1ebcb;border:var(--line);padding:5px 11px;border-radius:24px}
+#disk{width:min(49vw,57vh,650px);aspect-ratio:1;position:relative;margin:32px auto 20px;border:9px solid var(--ink);border-radius:50%;background:repeating-conic-gradient(#ff725b 0 30deg,#ffdb62 30deg 60deg,#84d9c8 60deg 90deg,#b7a2ff 90deg 120deg);box-shadow:0 0 0 4px var(--paper),0 0 0 7px var(--ink),0 13px var(--ink)}
+canvas{width:100%;border-radius:50%}
+#disk:after{content:"";position:absolute;left:50%;top:-28px;width:40px;height:44px;transform:translateX(-50%);background:var(--ink);clip-path:polygon(0 0,100% 0,50% 100%)}
+#disk:before{content:"";position:absolute;left:50%;top:-23px;width:26px;height:29px;transform:translateX(-50%);background:var(--paper);clip-path:polygon(0 0,100% 0,50% 100%);z-index:1}
+#spin{position:absolute;inset:38%;width:24%;border:4px solid var(--ink);box-shadow:0 5px var(--ink);border-radius:50%;font-size:clamp(16px,2.1vw,32px);padding:0;opacity:1;font-style:italic}
+section:before,section:after{content:'✦';position:absolute;top:24%;left:0;font-size:clamp(32px,5vw,80px);color:#f65338;-webkit-text-stroke:2px var(--ink);transform:rotate(-12deg)}
+section:after{left:auto;right:0;top:77%;color:var(--gold)}
+aside,dialog{padding:25px;width:min(390px,92vw);border-radius:22px;box-shadow:6px 7px var(--ink)}
+h3{font-size:27px}p,label{font-size:15px;line-height:1.45;color:#504c5b}#hint{margin:24px auto 0;font-weight:bold}
+input:not([type=checkbox]){padding:14px;width:100%;min-width:0;background:white;font-size:16px}#link{font-size:14px}
+#copy,form button,dialog button{background:var(--gold);white-space:nowrap}
+hr{border:none;border-top:2px dashed #cbc3b4;margin:21px 0}
+#clear{border:none;box-shadow:none;text-decoration:underline;padding:12px 0}
+input[type=checkbox]{accent-color:var(--ink);width:17px;height:17px;vertical-align:middle}
+summary{cursor:pointer}ol,#list{max-height:138px;overflow:auto;overflow-wrap:anywhere}
+#list{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
+#list span{padding:6px 10px;background:#efe8ff;border-radius:8px;font-size:14px;font-weight:bold;max-width:100%}
+form{display:grid;place-items:center;min-height:calc(100svh - 80px);padding:26px 0}
+form aside,dialog{text-align:center;overflow-wrap:anywhere}
+form h1{font-size:40px;margin:15px auto}form button,dialog button{width:100%;margin-top:15px;font-size:18px;padding:16px}
+form .logo,dialog .logo{width:84px;height:84px;margin:0 auto 24px;box-shadow:3px 4px var(--ink)}
+form .logo:after,dialog .logo:after{width:22px;height:22px}
+#msg{font-weight:bold;margin-bottom:0}dialog{background:#ffe6af;animation:pop .28s ease-out}dialog::backdrop{background:#191931b8;backdrop-filter:blur(5px)}
+h2{font-size:42px;margin:16px auto}@keyframes pop{from{transform:scale(.8)}}
+.show #disk{width:min(63vh,82vw)}
+@media(max-width:850px){main{flex-direction:column;padding:24px 0 40px}#disk{width:min(82vw,55vh)}section{width:94vw}#spin{font-size:clamp(14px,4.4vw,25px)}b{font-size:23px}#mode{padding:10px;font-size:13px}aside{padding:20px}}
+</style>
+<header><b><i class="logo"></i>Spin<em>Live</em></b><button hidden id="mode">⛶ Stream view</button></header>
+<form hidden><aside><i class="logo"></i><small>Live giveaway</small><h1>Join the wheel</h1><p id="intro">Enter once per browser. Your name will be visible on the livestream.</p><input id="name" required maxlength="30" placeholder="Your name or @handle" aria-label="Display name"><button disabled>Join giveaway →</button><hr><p role="status" id="msg"></p></aside></form>
+<main hidden><section><h1>Giveaway Wheel</h1><div class="meta"><span id="badge">Connecting</span><small id="count"></small></div><div id="disk"><canvas width="1500" height="1500"></canvas><button id="spin">SPIN</button></div><p id="hint">Click SPIN or press Space</p></section>
+<aside><h3>Invite viewers</h3><p>Share this link in chat. Keep this browser for host access. Rooms last 24 hours. New giveaway deletes the current room.</p>
+<div class="row"><input aria-label="Join link" readonly id="link" onclick="this.select()"><button id="copy">Copy link</button></div><hr>
+<div class="row"><h3>Entries</h3><small id="state"></small></div>
+<div id="list"></div>
+<div class="row"><button id="close">Close entries</button><button id="clear">New giveaway</button></div><hr>
+<label><input type="checkbox" checked id="remove"> Remove winners after each draw</label>
+<hr><details><summary>Winner history (<span id="total">0</span>)</summary><ol></ol></details></aside></main>
+<dialog><i class="logo"></i><small>✦ Giveaway winner ✦</small><h2></h2><button>Continue</button></dialog>
+<script>
+async function postAPI(url,options){
+const resp=await fetch(url,options);
+if(!resp.ok)throw Error('Server unavailable ('+resp.status+'). Check Netlify Functions.');
+return resp;
+}
+const q=s=>document.querySelector(s),wheel=q('canvas'),ctx=wheel.getContext('2d'),spin=q('#spin'),pop=q('dialog'),removeWinner=q('#remove'),clearBtn=q('#clear'),mode=q('#mode'),colors=['#ff725b','#ffdc60','#83dbc9','#b7a2ff','#ff9ebe','#96c9ff'];
+let names=[],busy=false,chosen;
+function draw(){
+let n=names.length;q('#count').textContent=n+' / 40 ENTRIES';
+spin.disabled=!n;
+q('#list').replaceChildren(...names.map(t=>{const e=document.createElement('span');e.textContent=t;return e}));
+if(!n)q('#list').textContent='No entries yet';
+
+wheel.style.transition='none';wheel.style.transform='none';ctx.setTransform(1,0,0,1,750,750);ctx.clearRect(-750,-750,1500,1500);
+let a=2*Math.PI/n;
+for(let i=0;i<n;i++){
+ctx.save();ctx.rotate(i*a-Math.PI/2);ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,750,-a/2,a/2);ctx.closePath();let c=i%6;if(i&&i===n-1&&!c)c=2;ctx.fillStyle=colors[c];ctx.fill();ctx.strokeStyle='#191931';ctx.lineWidth=4;ctx.stroke();
+if(n<=40){ctx.fillStyle='#191931';ctx.font='bold '+Math.min(64,2400/n)+'px Arial';ctx.textAlign='right';ctx.textBaseline='middle';let t=names[i];if(ctx.measureText(t).width>415){t=Array.from(t).slice(0,25);while(ctx.measureText(t.join('')+'…').width>415)t.pop();t=t.join('')+'…'}ctx.fillText(t,655,0)}
+ctx.restore()}
+q('#hint').textContent=!n?'Waiting for entries':'Click SPIN or press Space';
+}
+
+const invite=new URLSearchParams(location.search).get('join'),fresh=()=>crypto.randomUUID().replaceAll('-','');
+const saved=JSON.parse(localStorage.getItem('spinHost')||'null');
+const key=invite?null:saved?.key,r=invite||saved?.room,form=q('form'),field=q('#name'),submit=q('form button'),msg=q('#msg');
+let device=Array.from(crypto.getRandomValues(new Uint8Array(20)),x=>x.toString(16).padStart(2,'0')).join('');
+try{device=localStorage.spinID||device;localStorage.spinID=device}catch{}
+async function api(action){
+ const d=await (await postAPI('/.netlify/functions/spin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key,r,device,action,name:field.value})})).json();
+ if(d.error)throw Error(d.error);return d
+}
+let pending=false,done=false;
+async function update(action='status'){
+ if(pending||busy||done)return;
+ pending=true;submit.disabled=true;
+ try{
+ const d=await api(action);
+ if(d.reset){localStorage.removeItem('spinHost');location.replace('/');return}
+ if(key){
+ q('#link').value=location.origin+'/?join='+d.room;
+ q('#state').textContent=d.names.length+' joined';
+q('#badge').textContent=d.open?'● Open':d.names.length===40?'Full':'Closed';
+q('#badge').style.background=d.open?'#b1ebcb':'#ffd452';
+ q('#close').disabled=!d.open;
+ if(action==='new'){q('ol').textContent='';q('#total').textContent=0}
+ if(d.open||action!=='status'||!initialized||(!d.open&&d.names.length===40&&!q('#total').textContent.match(/^[1-9]/))){names=d.names;draw();initialized=true}
+ 
+ }else{
+ done=!!d.joined||!d.open;
+ field.hidden=submit.hidden=done;
+if(done){q('form h1').textContent=d.joined?'You’re in!':'Entries closed';q('#intro').textContent=d.joined?'Watch the livestream for the draw.':'Thanks for stopping by.'}
+ msg.textContent=d.joined?'Entry confirmed for '+d.joined+'! Your entry is locked.':d.open?d.count+' / 40 joined':'Registration closed.';
+ submit.disabled=done
+ }
+ }catch(e){if(key)q('#state').textContent=e.message;else{msg.textContent=e.message;submit.disabled=false}}
+ finally{pending=false}
+}
+let initialized=false;
+form.onsubmit=e=>{e.preventDefault();update('join')};
+q('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(q('#link').value);q('#copy').textContent='Copied';setTimeout(()=>q('#copy').textContent='Copy link',1800)}catch{q('#link').select();document.execCommand('copy')}};
+q('#close').onclick=()=>update('close');
+clearBtn.onclick=()=>{if(confirm('Clear all entries and issue a new link?'))update('new')};
+q('main').hidden=mode.hidden=!key;form.hidden=!!key;
+if(key||r){update();setInterval(()=>{if(!document.hidden)update()},2600)}else{
+ field.hidden=true;field.required=false;submit.disabled=false;
+ q('form h1').textContent='Giveaway Wheel';
+ q('#intro').textContent='Create a private dashboard and share a join link with up to 40 viewers.';
+ submit.textContent='Create giveaway →';msg.textContent='Already invited? Use the link from your host.';
+ form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;
+ const room=fresh(),secret=fresh();
+ try{const d=await (await postAPI('/.netlify/functions/spin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'create',r:room,key:secret,device})})).json();
+ if(d.error)throw Error(d.error);localStorage.setItem('spinHost',JSON.stringify({key:secret,room}));location.reload()
+ }catch(e){msg.textContent=e.message;submit.disabled=false}}
+}
+mode.onclick=()=>{mode.textContent=document.body.classList.toggle('show')?'Host controls':'⛶ Stream view';mode.blur()};
+spin.onclick=async()=>{
+if(busy||pending||!names.length||!key)return;
+pending=true;
+try{const wasOpen=!q('#close').disabled;const d=await api('close');if(wasOpen)names=d.names;q('#close').disabled=true;draw()}catch(e){q('#state').textContent=e.message;return}finally{pending=false}
+if(!names.length)return;
+busy=clearBtn.disabled=removeWinner.disabled=spin.disabled=true;
+let n=names.length,r;do{r=crypto.getRandomValues(new Uint32Array(1))[0]}while(r>=2**32-2**32%n);
+chosen=r%n;wheel.getBoundingClientRect();wheel.style.transition='transform 5s cubic-bezier(.15,.65,.12,1)';wheel.style.transform='rotate('+(2520-360*chosen/n)+'deg)';
+setTimeout(()=>{let t=names[chosen],li=document.createElement('li');li.textContent=q('h2').textContent=t;q('ol').prepend(li);q('#total').textContent=q('ol').children.length;pop.showModal()},5120)
+};
+q('dialog button').onclick=()=>pop.close();pop.onclose=()=>{if(removeWinner.checked)names.splice(chosen,1);busy=clearBtn.disabled=removeWinner.disabled=false;draw()};
+if(key)document.onkeydown=e=>{if(e.code==='Space'&&!pop.open&&!e.target.closest('textarea,input,summary,button:not(#spin)')){e.preventDefault();if(!e.repeat)spin.click()}};
+draw()
+</script>
